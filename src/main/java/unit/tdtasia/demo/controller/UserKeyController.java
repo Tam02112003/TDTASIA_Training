@@ -1,13 +1,10 @@
 package unit.tdtasia.demo.controller;
 
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import unit.tdtasia.demo.dto.UserKeyRequest;
 import unit.tdtasia.demo.service.UserKeyServices;
-import unit.tdtasia.demo.utils.KeyUtils;
+import unit.tdtasia.demo.utils.key.KeyUtils;
 import unit.tdtasia.demo.utils.response.ApiResponseWrapper;
-
 import java.security.PublicKey;
 
 @RestController
@@ -21,10 +18,10 @@ public class UserKeyController {
 
     @PostMapping
     @ApiResponseWrapper("Create User Key Successfully")
-    public Object createUserKey(@RequestParam String username,@RequestParam String publicKeyStr) {
+    public Object createUserKey(@RequestBody UserKeyRequest request) {
         try {
-            PublicKey publicKey = KeyUtils.getPublicKeyFromString(publicKeyStr);
-            return userKeyServices.createUserKey(username, publicKey);
+            PublicKey publicKey = KeyUtils.getPublicKeyFromString(request.getPublicKeyStr());
+            return userKeyServices.createUserKey(request.getUsername(), publicKey);
         }catch (Exception e){
             throw new RuntimeException("Invalid public key format", e);
         }
