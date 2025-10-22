@@ -1,4 +1,4 @@
-package unit.tdtasia.demo.utils.data;
+package unit.tdtasia.demo.utils.key;
 
 import lombok.Getter;
 

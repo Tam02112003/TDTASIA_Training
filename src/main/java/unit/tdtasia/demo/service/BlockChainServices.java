@@ -1,5 +1,6 @@
 package unit.tdtasia.demo.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import unit.tdtasia.demo.entity.Block;
@@ -8,7 +9,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-
+@Transactional
 public class BlockChainServices {
     private final BlockRepository blockRepository;
 

@@ -1,6 +1,5 @@
 package unit.tdtasia.demo.service;
 
-import jnr.ffi.annotations.IgnoreError;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import unit.tdtasia.demo.dto.ProductUpdateRequest;
@@ -8,7 +7,7 @@ import unit.tdtasia.demo.entity.Product;
 import unit.tdtasia.demo.entity.UserKey;
 import unit.tdtasia.demo.repository.ProductRepository;
 import unit.tdtasia.demo.repository.UserKeyRepository;
-import unit.tdtasia.demo.utils.KeyUtils;
+import unit.tdtasia.demo.utils.key.KeyUtils;
 import unit.tdtasia.demo.utils.exception.ResourceNotFoundException;
 import java.security.PublicKey;
 import java.util.*;
@@ -50,20 +49,31 @@ public class ProductServices {
         if (product.getDescription() == null || product.getDescription().isBlank()) {
             throw new IllegalArgumentException("field description is required");
         }
+        if (product.getOwner() ==null || product.getOwner().isBlank()){
+            throw new IllegalArgumentException("field owner is required");
+        }
         if (!errors.isEmpty()) {
             log.error("Validation errors: {}", errors);
             throw new IllegalArgumentException(errors.toString());
         }
+        log.debug("Creating product: {}", product);
         product.setTokenId(UUID.randomUUID().toString());
         product.setOwner(owner);
         Product saved = productRepository.save(product);
 
         // Ghi block
+        try{
         String blockData = String.format(
                 "{\"tokenId\":\"%s\",\"name\":\"%s\",\"imageUrl\":\"%s\",\"owner\":\"%s\",\"action\":\"CREATE\"}",
                 saved.getTokenId(), saved.getName(), saved.getImgUrl(), saved.getOwner()
         );
+        log.debug("Block data: {}", blockData);
         blockChainServices.addBlock(blockData);
+        } catch (Exception e){
+          log.error("Error writing block: {}",e.getMessage(),e);
+          throw new RuntimeException("Error writing block", e);
+        }
+
         return saved;
     }
 

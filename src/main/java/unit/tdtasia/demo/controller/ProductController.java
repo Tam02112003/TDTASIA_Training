@@ -1,13 +1,12 @@
 package unit.tdtasia.demo.controller;
 
 import org.springframework.web.bind.annotation.*;
+import unit.tdtasia.demo.dto.ProductRequest;
 import unit.tdtasia.demo.dto.ProductUpdateRequest;
 import unit.tdtasia.demo.entity.Product;
 import unit.tdtasia.demo.service.BlockChainServices;
 import unit.tdtasia.demo.service.ProductServices;
 import lombok.extern.slf4j.Slf4j;
-import unit.tdtasia.demo.utils.ApiErrorCode;
-import unit.tdtasia.demo.utils.response.ApiResponse;
 import unit.tdtasia.demo.utils.response.ApiResponseWrapper;
 
 @Slf4j
@@ -15,11 +14,9 @@ import unit.tdtasia.demo.utils.response.ApiResponseWrapper;
 @RequestMapping("api/products")
 public class ProductController {
     private final ProductServices productServices;
-    private final BlockChainServices blockChainServices;
 
-    public ProductController(ProductServices productServices, BlockChainServices blockChainServices) {
+    public ProductController(ProductServices productServices) {
         this.productServices = productServices;
-        this.blockChainServices = blockChainServices;
     }
 
     @GetMapping
@@ -36,8 +33,13 @@ public class ProductController {
 
     @PostMapping
     @ApiResponseWrapper("Created product successfully")
-    public Object createProducts(@RequestBody Product product) {
-        return productServices.createProducts(product, "owner");
+    public Object createProducts(@RequestBody ProductRequest request) {
+        Product product = new Product();
+        product.setName(request.getName());
+        product.setDescription(request.getDescription());
+        product.setImgUrl(request.getImgUrl());
+        product.setOwner(request.getOwner());
+        return productServices.createProducts(product, request.getOwner());
     }
 
     @PutMapping("/{id}")
