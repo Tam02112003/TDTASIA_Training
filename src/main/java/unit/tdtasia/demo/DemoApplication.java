@@ -23,6 +23,7 @@ public class DemoApplication {
 				System.setProperty(entry.getKey(), entry.getValue()));
 		System.setProperty("STAGE", stage);
 	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
 	}
