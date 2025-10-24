@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    # Use local Postgres on the host machine via env file
+    env_file:
+      - env/.env.dev
+    environment:
+      # Ensure Hibernate dialect is explicit; application.properties already has a fallback
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+    ports:
+      - 8080:8080
+    # Make sure host.docker.internal resolves correctly (Windows/modern Docker)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: on-failure
+
+# No database service here — the app will connect to Postgres running on the host
+
