@@ -1,12 +1,10 @@
 package unit.tdtasia.demo;
 
 import io.github.cdimascio.dotenv.Dotenv;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.io.File;
-@Slf4j
 @SpringBootApplication
 public class DemoApplication {
 	static {
@@ -20,8 +18,10 @@ public class DemoApplication {
 				.filename(envFilePath)
 				.ignoreIfMissing()
 				.load();
-		dotenv.entries().forEach(entry ->
-				System.setProperty(entry.getKey(), entry.getValue()));
+		dotenv.entries().forEach(entry -> {
+			System.setProperty(entry.getKey(), entry.getValue());
+			System.out.println("Loaded env: " + entry.getKey() + "=" + entry.getValue());
+		});
 		System.setProperty("STAGE", stage);
 
 		// Create logs directory if it doesn't exist

@@ -1,4 +1,4 @@
-package unit.tdtasia.demo.dto;
+package unit.tdtasia.demo.dto.request;
 
 import lombok.Data;
 

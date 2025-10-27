@@ -2,7 +2,7 @@ package unit.tdtasia.demo.service;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import unit.tdtasia.demo.dto.ProductUpdateRequest;
+import unit.tdtasia.demo.dto.request.ProductUpdateRequest;
 import unit.tdtasia.demo.entity.Product;
 import unit.tdtasia.demo.entity.UserKey;
 import unit.tdtasia.demo.repository.ProductRepository;

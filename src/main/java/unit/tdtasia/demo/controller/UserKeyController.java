@@ -3,7 +3,7 @@ package unit.tdtasia.demo.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
-import unit.tdtasia.demo.dto.UserKeyRequest;
+import unit.tdtasia.demo.dto.request.UserKeyRequest;
 import unit.tdtasia.demo.service.UserKeyServices;
 import unit.tdtasia.demo.utils.key.KeyUtils;
 import unit.tdtasia.demo.utils.response.ApiResponseWrapper;
