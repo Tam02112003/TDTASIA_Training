@@ -1,0 +1,85 @@
+<!-- logback-spring.xml -->
+<configuration>
+
+    <!-- Đọc profile đang chạy từ Spring -->
+    <springProperty scope="context" name="spring.profiles.active" source="spring.profiles.active"/>
+
+    <!-- Định dạng chung cho log -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [%X{STAGE}] %logger{36} - %msg%n" />
+
+    <!-- Hiển thị log trên console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ========================= -->
+    <!-- === DEV CONFIGURATION === -->
+    <!-- ========================= -->
+    <springProfile name="dev">
+        <property name="STAGE" value="${STAGE:-dev}" />
+        <property name="LOG_PATH" value="logs/dev" />
+
+        <appender name="FILE_DEV" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/demo-dev-%d{yyyy-MM-dd}.log</fileNamePattern>
+                <maxHistory>7</maxHistory>
+            </rollingPolicy>
+        </appender>
+
+        <root level="DEBUG">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE_DEV"/>
+        </root>
+    </springProfile>
+
+    <!-- ========================= -->
+    <!-- === TEST CONFIGURATION === -->
+    <!-- ========================= -->
+    <springProfile name="test">
+        <property name="STAGE" value="${STAGE:-test}" />
+        <property name="LOG_PATH" value="logs/test" />
+
+        <appender name="FILE_TEST" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/demo-test-%d{yyyy-MM-dd}.log</fileNamePattern>
+                <maxHistory>7</maxHistory>
+            </rollingPolicy>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE_TEST"/>
+        </root>
+    </springProfile>
+
+    <!-- ========================= -->
+    <!-- === PROD CONFIGURATION === -->
+    <!-- ========================= -->
+    <springProfile name="prod">
+        <property name="STAGE" value="${STAGE:-prod}" />
+        <property name="LOG_PATH" value="logs/prod" />
+
+        <appender name="FILE_PROD" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_PATH}/demo-prod-%d{yyyy-MM-dd}.log</fileNamePattern>
+                <maxHistory>30</maxHistory>
+            </rollingPolicy>
+        </appender>
+
+        <root level="WARN">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE_PROD"/>
+        </root>
+    </springProfile>
+</configuration>

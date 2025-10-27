@@ -2,6 +2,7 @@ package unit.tdtasia.demo.services;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.platform.commons.logging.LoggerFactory;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -15,6 +16,7 @@ import unit.tdtasia.demo.utils.exception.ResourceNotFoundException;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -136,5 +138,4 @@ public class ProductServicesTest {
 
         assertThrows(ResourceNotFoundException.class, () -> productServices.deleteProducts(1L));
     }
-
 }
