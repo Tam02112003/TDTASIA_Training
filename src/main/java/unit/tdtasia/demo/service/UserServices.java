@@ -26,7 +26,7 @@ public class UserServices {
 
     // Register
     @Transactional
-    public User register(String username, String email, String password, Set<Role> roles) {
+    public User register(String username, String email, String password, Set<String> roleNames) {
         if (userRepository.existsByUsername(username)) {
             throw new RuntimeException("Username already exists");
         }
@@ -36,14 +36,10 @@ public class UserServices {
 
         // Ensure roles are managed/persisted entities to avoid TransientObjectException
         Set<Role> managedRoles = new HashSet<>();
-        if (roles != null) {
-            managedRoles = roles.stream()
-                    .filter(r -> r != null)
-                    .map(r -> {
-                        String name = r.getName();
-                        if (name == null || name.isBlank()) {
-                            throw new RuntimeException("Role name is required");
-                        }
+        if (roleNames != null) {
+            managedRoles = roleNames.stream()
+                    .filter(name -> name != null && !name.isBlank())
+                    .map(name -> {
                         Role existing = roleRepository.findByName(name);
                         if (existing != null) return existing;
 

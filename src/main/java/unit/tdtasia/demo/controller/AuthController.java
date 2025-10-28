@@ -12,16 +12,15 @@ import org.springframework.web.bind.annotation.RestController;
 import unit.tdtasia.demo.dto.reponse.JwtResponse;
 import unit.tdtasia.demo.dto.request.LoginRequest;
 import unit.tdtasia.demo.dto.request.RegisterRequest;
-import unit.tdtasia.demo.entity.Role;
 import unit.tdtasia.demo.service.UserServices;
 import unit.tdtasia.demo.utils.auth.JwtUtils;
 
 import java.util.Set;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class UserController {
+public class AuthController {
 
     private final UserServices userServices;
     private final JwtUtils jwtUtils;
@@ -29,8 +28,7 @@ public class UserController {
 
     @PostMapping("/register")
     public Object register(@RequestBody RegisterRequest request) {
-        Role userRole = Role.builder().name("USER").build();
-        return userServices.register(request.getUsername(), request.getEmail(), request.getPassword(), Set.of(userRole));
+        return userServices.register(request.getUsername(), request.getEmail(), request.getPassword(), Set.of("USER"));
     }
 
     @PostMapping("/login")
@@ -39,7 +37,7 @@ public class UserController {
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-        String token = jwtUtils.generateJwtToken(userDetails.getUsername());
+        String token = jwtUtils.generateJwtToken(userDetails.getUsername(),userDetails);
         return  new JwtResponse(token);
 
     }

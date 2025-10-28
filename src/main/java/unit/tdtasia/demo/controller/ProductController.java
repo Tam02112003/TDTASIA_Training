@@ -3,6 +3,7 @@ package unit.tdtasia.demo.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import unit.tdtasia.demo.dto.request.ProductRequest;
 import unit.tdtasia.demo.dto.request.ProductUpdateRequest;
@@ -52,6 +53,7 @@ public class ProductController {
             }
     )
     @PostMapping
+    @PreAuthorize("hasAuthority('USER')")
     @ApiResponseWrapper("Created product successfully")
     public Object createProducts(@RequestBody ProductRequest request) {
         Product product = new Product();
@@ -101,6 +103,7 @@ public class ProductController {
             }
     )
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('USER')")
     @ApiResponseWrapper("Deleted product successfully")
     public Object deleteProducts(@PathVariable Long id) {
         productServices.deleteProducts(id);
