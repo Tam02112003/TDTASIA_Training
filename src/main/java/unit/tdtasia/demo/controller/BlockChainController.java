@@ -15,7 +15,7 @@ import unit.tdtasia.demo.utils.response.ApiResponseWrapper;
 @RequestMapping("api/blocks")
 @Tag(name = "Block Chain API", description = "Management of Block Chain")
 public class BlockChainController {
-    private BlockChainServices blockChainServices;
+    private final BlockChainServices blockChainServices;
 
     public BlockChainController(BlockChainServices blockChainServices) {
         this.blockChainServices = blockChainServices;
@@ -23,7 +23,7 @@ public class BlockChainController {
 
     @Operation(
             summary = "Get all block chain in database",
-            description = "",
+            description = "Get all block chain in database",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Fetched all blocks successfully"),
                     @ApiResponse(responseCode = "500", description = "Internal server error")

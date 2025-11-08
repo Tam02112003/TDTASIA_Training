@@ -2,6 +2,7 @@ package unit.tdtasia.demo.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import unit.tdtasia.demo.dto.request.UserKeyRequest;
 import unit.tdtasia.demo.service.UserKeyServices;
@@ -33,9 +34,10 @@ public class UserKeyController {
                     ),
             }
     )
+
     @PostMapping
     @ApiResponseWrapper("Create User Key Successfully")
-    public Object createUserKey(@RequestBody UserKeyRequest request) {
+    public Object createUserKey(@Valid @RequestBody UserKeyRequest request) {
         try {
             PublicKey publicKey = KeyUtils.getPublicKeyFromString(request.getPublicKeyStr());
             return userKeyServices.createUserKey(request.getUsername(), publicKey);

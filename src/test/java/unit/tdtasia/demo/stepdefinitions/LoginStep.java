@@ -5,9 +5,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class LoginStep {
-    //TODO: Write login step in login page require: go to login page, write username: tamtrongtym, password: tamheo@123 if success this will go to home page else print error message
-
-
     @Given("user is on the login page")
     public void user_is_on_the_login_page() {
         System.out.println("User is on login page");

@@ -21,10 +21,4 @@ public class ResourceNotFoundException extends RuntimeException {
         this.resourceId = resourceId;
     }
 
-    public ResourceNotFoundException(String message, String resourceName, Object resourceId) {
-        super(message);
-        this.resourceName = resourceName;
-        this.resourceId = resourceId;
-    }
-
 }

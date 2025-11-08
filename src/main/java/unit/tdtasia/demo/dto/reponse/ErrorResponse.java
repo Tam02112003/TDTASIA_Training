@@ -16,9 +16,6 @@ public class ErrorResponse {
     private String path;
     private String errorId;
 
-    public ErrorResponse() {
-
-    }
 
     public ErrorResponse(Instant timestamp, int status, String error, String message, String path, String errorId) {
         this.timestamp = timestamp;
